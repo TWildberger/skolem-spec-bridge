@@ -28,7 +28,8 @@ run_cmd do
     ``SkolemSpecBridge.listRecurrence_reverse_eq_recSeqList,
     ``SkolemSpecBridge.unconditional_order_le_one_periodic,
     ``SkolemSpecBridge.unconditional_order_two_signed_shift_periodic,
-    ``SkolemSpecBridge.order6_pythagorean_critical_witness_audit
+    ``SkolemSpecBridge.order6_pythagorean_critical_witness_audit,
+    ``SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent
   ]
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   for thm in targets do
@@ -57,3 +58,4 @@ run_cmd do
 #print axioms SkolemSpecBridge.unconditional_order_le_one_periodic
 #print axioms SkolemSpecBridge.unconditional_order_two_signed_shift_periodic
 #print axioms SkolemSpecBridge.order6_pythagorean_critical_witness_audit
+#print axioms SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent

@@ -3,7 +3,7 @@
   "files_audited": 41,
   "total_lines": 7424,
   "total_declarations": 1162,
-  "runtime_ms": 2828.181,
+  "runtime_ms": 2932.255,
   "ollama_vram_gb": 0.0,
   "head_to_head_vs_openai_math": {
     "alpoge_files": 41,
@@ -88,12 +88,25 @@
         22933344,
         2428840984
       ],
+      "init_6_inhomogeneous_z0_5_12_13": [
+        188,
+        3804,
+        1114044,
+        26598684,
+        321724,
+        23747587164
+      ],
       "u8_exact_B24": 52969170756096,
       "exact_bigint_sign_scan_steps": 10000,
       "first_negative_index_B24": 1345,
       "first_nonpositive_index_B1_through_10000": null,
+      "first_negative_index_B1_exact_str": "927749601576164113377579318566021038628282292796874793041785596155201",
+      "first_negative_index_B1_digits": 69,
+      "first_negative_index_B1_convergent_j": 149,
+      "first_negative_index_B1_next_partial_quotient": 99,
       "closed_form_matches_lrs_30_steps": true,
       "closed_form_B1_matches_lrs_30_steps": true,
+      "closed_form_inhomogeneous_C_matches_lrs_30_steps": true,
       "coeff_0_nonzero": true,
       "dominant_modulus_base": 25,
       "dominant_roots": [

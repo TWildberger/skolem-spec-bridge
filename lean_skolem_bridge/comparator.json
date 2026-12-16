@@ -6,7 +6,8 @@
     "SkolemSpecBridge.listRecurrence_reverse_eq_recSeqList",
     "SkolemSpecBridge.unconditional_order_le_one_periodic",
     "SkolemSpecBridge.unconditional_order_two_signed_shift_periodic",
-    "SkolemSpecBridge.order6_pythagorean_critical_witness_audit"
+    "SkolemSpecBridge.order6_pythagorean_critical_witness_audit",
+    "SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent"
   ],
   "permitted_axioms": [
     "propext",

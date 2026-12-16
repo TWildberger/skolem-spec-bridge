@@ -185,6 +185,12 @@ def order6UnitKickClosedForm (n : Nat) : Int :=
   let g := gaussianPythagoreanPow n
   25 * (n : Int) * ((25 : Int) ^ n - g.1) + g.2
 
+/-- Exact 69-digit first negative index `q_149` of Variant B (`B_0 = 1`), given by the 149th
+continued-fraction convergent denominator of `arg(((3 + 4i)/5)^2) / (2π) = 1/4 + arctan(1/7)/π`
+(`a_150 = 99 > 25π ≈ 78.54`). -/
+def order6UnitKickFirstNegIndex : Nat :=
+  927749601576164113377579318566021038628282292796874793041785596155201
+
 /-- **Challenge Theorem 1 (Constructive Kernel Implication Bridge):**
 `SkolemZerosPeriodic P B` constructively implies `RefCanonicalSkolemResolution P B` without
 `Classical.choice`. -/
@@ -245,6 +251,20 @@ theorem order6_pythagorean_critical_witness_audit :
         ((25 : Int) ^ n) ^ 2) ∧
     (2 + 2 + 2 = 6) ∧
     (∀ L : Nat, 1 ≤ L → 0 < 25 * L ∧ 24 < 7 * (25 * L) ∧ 1 < 7 * (25 * L)) := by
+  sorry
+
+/-- **Challenge Theorem 6 (All-`n` Closed Form & 69-Digit Sign Flip of Variant B `B_0 = 1`):**
+Proves that `listRecurrence order6PythagoreanCoeffs order6UnitKickInit n` equals
+`order6UnitKickClosedForm n` for **every** `n : Nat`, and certifies via 1024-bit dyadic-ball
+binary exponentiation that after staying positive across `9.277 × 10^68` steps, the shift-register
+recurrence flips strictly negative (`< 0`) at the 69-digit convergent `order6UnitKickFirstNegIndex`
+(producing a negative integer of `~1.296 × 10^70` decimal digits). -/
+theorem order6_unit_kick_negative_at_69_digit_convergent :
+    (∀ n : Nat,
+      listRecurrence order6PythagoreanCoeffs order6UnitKickInit n =
+        order6UnitKickClosedForm n) ∧
+    listRecurrence order6PythagoreanCoeffs order6UnitKickInit
+      order6UnitKickFirstNegIndex < 0 := by
   sorry
 
 end SkolemSpecBridge

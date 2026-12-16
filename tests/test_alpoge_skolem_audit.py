@@ -68,6 +68,14 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
         self.assertTrue(w["B1_strictly_positive_exact_bigint_10000"])
         self.assertIsNone(w["first_nonpositive_index_B1_through_10000"])
         self.assertEqual(w["min_normalized_B1_index_n_1_to_10000"], 1345)
+        self.assertEqual(
+            w["first_negative_index_B1_exact_str"],
+            "927749601576164113377579318566021038628282292796874793041785596155201",
+        )
+        self.assertEqual(w["first_negative_index_B1_digits"], 69)
+        self.assertEqual(w["first_negative_index_B1_convergent_j"], 149)
+        self.assertEqual(w["first_negative_index_B1_next_partial_quotient"], 99)
+        self.assertTrue(w["closed_form_inhomogeneous_C_matches_lrs_30_steps"])
         self.assertTrue(w["coeff_0_nonzero"])
         self.assertTrue(w["inside_IsCriticalClass_7"])
         self.assertFalse(w["is_oscillating_class"])
@@ -93,14 +101,26 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
         chal_prefix = chal_body.split(marker, 1)[0] + marker
         self.assertTrue(sol_body.startswith(chal_prefix))
 
-        # Solution.lean and SkolemBridge.lean must contain zero non-comment sorry / native_decide
-        for lean_name in ("Solution.lean", "SkolemBridge.lean"):
+        # Solution.lean, SkolemBridge.lean, and Order6NotTameClass.lean must contain zero non-comment sorry / native_decide / axiom
+        checked_lean_files = [
+            bridge_dir / "Solution.lean",
+            bridge_dir / "SkolemBridge.lean",
+            ROOT / "mathlib_proofs" / "Order6NotTameClass.lean",
+        ]
+        for lean_path in checked_lean_files:
+            self.assertTrue(lean_path.is_file(), f"Missing expected Lean proof module: {lean_path}")
             clean = auditor.strip_lean_comments_preserve_newlines(
-                (bridge_dir / lean_name).read_text(encoding="utf-8")
+                lean_path.read_text(encoding="utf-8")
             )
             self.assertNotRegex(clean, r"\bsorry\b")
             self.assertNotRegex(clean, r"\bnative_decide\b")
             self.assertNotRegex(clean, r"\baxiom\b")
+
+        comp_cfg = json.loads((bridge_dir / "comparator.json").read_text(encoding="utf-8"))
+        self.assertIn(
+            "SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent",
+            comp_cfg["theorem_names"],
+        )
 
     def test_project03_replay_harness_ram_fence_and_dry_run(self) -> None:
         cfg = replay.build_project03_comparator_config()

@@ -297,18 +297,100 @@ def construct_order6_critical_positivity_witness() -> Dict[str, Any]:
         if n == 1 or u1_int * min_b1_den < min_b1_num * p25_int:
             min_b1_num, min_b1_den, min_b1_index = u1_int, p25_int, n
 
+    # Certified 300-digit continued-fraction Legendre resolution of Variant B (B0 = 1):
+    # alpha = arg((-7 + 24i)/25) / (2 * pi) = 1/4 + arctan(1/7) / pi.
+    # By Legendre's theorem, u_n^(1) <= 0 (n >= 1) requires 0 < p/n - alpha < 1/(25*pi*n^2) < 1/(2*n^2),
+    # so EVERY non-positive index n >= 1 MUST be an odd continued-fraction convergent denominator q_{2m+1}.
+    cf_scale = 10 ** 300
+
+    def _arctan_inv_bounds(m_val: int, scale_val: int) -> Tuple[int, int]:
+        m2 = m_val * m_val
+        pwr = scale_val // m_val
+        tot = 0
+        idx_k = 0
+        sgn = 1
+        while pwr > 0:
+            trm = pwr // (2 * idx_k + 1)
+            if trm == 0:
+                break
+            tot += sgn * trm
+            pwr //= m2
+            sgn = -sgn
+            idx_k += 1
+        slk = idx_k + 5
+        return tot - slk, tot + slk
+
+    a5_lo, a5_hi = _arctan_inv_bounds(5, cf_scale)
+    a239_lo, a239_hi = _arctan_inv_bounds(239, cf_scale)
+    a7_lo, a7_hi = _arctan_inv_bounds(7, cf_scale)
+    pi_lo = 16 * a5_lo - 4 * a239_hi
+    pi_hi = 16 * a5_hi - 4 * a239_lo
+    alpha_lo = cf_scale // 4 + (a7_lo * cf_scale) // pi_hi
+    alpha_hi = cf_scale // 4 + (a7_hi * cf_scale + pi_lo - 1) // pi_lo
+
+    n_lo, d_lo = alpha_lo, cf_scale
+    n_hi, d_hi = alpha_hi, cf_scale
+    cf_terms: List[int] = []
+    while d_lo > 0 and d_hi > 0:
+        q_lo, q_hi = n_lo // d_lo, n_hi // d_hi
+        if q_lo != q_hi:
+            break
+        cf_terms.append(q_lo)
+        n_lo, d_lo = d_lo, n_lo - q_lo * d_lo
+        n_hi, d_hi = d_hi, n_hi - q_hi * d_hi
+
+    p_m2, p_m1 = 0, 1
+    q_m2, q_m1 = 1, 0
+    first_neg_b1_cf: Optional[Tuple[int, int, int]] = None
+    for j_idx, a_cf in enumerate(cf_terms):
+        p_cur = a_cf * p_m1 + p_m2
+        q_cur = a_cf * q_m1 + q_m2
+        if q_cur >= 1 and len(str(q_cur)) < 140:
+            d_hi_val = q_cur * alpha_hi - p_cur * cf_scale
+            d_lo_val = q_cur * alpha_lo - p_cur * cf_scale
+            if d_hi_val < 0:
+                x_max = -((2 * pi_hi * d_lo_val) // cf_scale)
+                x_min = -((2 * pi_lo * d_hi_val) // cf_scale)
+                t1_hi = (25 * q_cur * x_max * x_max) // (2 * cf_scale) + 5
+                s_hi = -x_min + (x_max ** 3) // (6 * cf_scale * cf_scale) + 5
+                if t1_hi + s_hi < 0 and first_neg_b1_cf is None:
+                    nxt_a = cf_terms[j_idx + 1] if j_idx + 1 < len(cf_terms) else -1
+                    first_neg_b1_cf = (j_idx, nxt_a, q_cur)
+        p_m2, p_m1 = p_m1, p_cur
+        q_m2, q_m1 = q_m1, q_cur
+
+    assert first_neg_b1_cf is not None
+    b1_cf_j, b1_cf_next_a, b1_first_neg_q = first_neg_b1_cf
+
+    # Variant C: Inhomogeneous split-prime phase z_0 = (5 + 12i)/13 ((3 + 2i)^2, Gaussian prime 13 != 5)
+    # on the EXACT SAME Order-6 characteristic polynomial!
+    closed_terms_c: List[int] = []
+    for n in range(30):
+        re_g, im_g = exact_gamma_pow(n)
+        p25 = 25 ** n
+        closed_terms_c.append((25 * n + 25) * (13 * p25 - (5 * re_g + 12 * im_g)) + (5 * im_g - 12 * re_g))
+    init_6_c = closed_terms_c[:6]
+    rec_terms_c = [alpoge_list_recurrence(a_coeffs, init_6_c, n) for n in range(30)]
+    exact_lrs_match_c = (closed_terms_c == rec_terms_c)
+
     return {
         "order": 6,
         "char_poly_ascending": char_poly,
         "recurrence_a_coeffs": a_coeffs,
         "init_6": init_6,
         "init_6_unit_kick_B1": init_6_b1,
+        "init_6_inhomogeneous_z0_5_12_13": init_6_c,
         "u8_exact_B24": closed_terms[8],
         "exact_bigint_sign_scan_steps": 10000,
         "first_negative_index_B24": first_neg_b24,
         "first_nonpositive_index_B1_through_10000": first_nonpos_b1,
+        "first_negative_index_B1_exact_str": str(b1_first_neg_q),
+        "first_negative_index_B1_digits": len(str(b1_first_neg_q)),
+        "first_negative_index_B1_convergent_j": b1_cf_j,
+        "first_negative_index_B1_next_partial_quotient": b1_cf_next_a,
         "closed_form_matches_lrs_30_steps": exact_lrs_match,
         "closed_form_B1_matches_lrs_30_steps": exact_lrs_match_b1,
+        "closed_form_inhomogeneous_C_matches_lrs_30_steps": exact_lrs_match_c,
         "coeff_0_nonzero": char_poly[0] != 0,
         "dominant_modulus_base": 25,
         "dominant_roots": ["25 (mult 2)", "-7 + 24i (mult 2)", "-7 - 24i (mult 2)"],
