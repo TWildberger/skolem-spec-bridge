@@ -1,0 +1,22 @@
+name: Audit & Unit Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-audit-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run unit tests (pre-fetch standalone mode)
+        run: python3 -m unittest discover -s tests -v
+      - name: Fetch upstream alpoge-lean-statements (read-only) & run 41-file auditor
+        run: |
+          bash scripts/fetch_statements.sh
+          python3 src/alpoge_41_spec_auditor.py
+          python3 -m unittest discover -s tests -v

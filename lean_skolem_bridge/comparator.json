@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SkolemSpecBridge.skolem_periodic_implies_canonical_resolution",
+    "SkolemSpecBridge.listRecurrence_reverse_eq_recSeqList",
+    "SkolemSpecBridge.unconditional_order_le_one_periodic",
+    "SkolemSpecBridge.unconditional_order_two_signed_shift_periodic",
+    "SkolemSpecBridge.order6_pythagorean_critical_witness_audit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

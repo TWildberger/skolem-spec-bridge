@@ -1,0 +1,121 @@
+"""Unit tests for the 41-file Alpöge specification auditor, Order-6 Positivity witness,
+Lean 4 `SkolemSpecBridge` artifact invariants, and `project-03` 6-kernel replay harness.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import alpoge_41_spec_auditor as auditor  # noqa: E402
+import replay_alpoge_project03_6kernel as replay  # noqa: E402
+
+
+class TestAlpogeSkolemAudit(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.stmt_dir = ROOT / "data" / "alpoge-lean-statements" / "statements_only"
+        if cls.stmt_dir.is_dir() and any(cls.stmt_dir.glob("*.lean")):
+            cls.summary = auditor.run_full_alpoge_audit(cls.stmt_dir)
+        else:
+            summary_json = ROOT / "results" / "alpoge_41_spec_audit_summary.json"
+            cls.summary = json.loads(summary_json.read_text(encoding="utf-8"))
+            # Always re-execute the live mathematical witnesses directly from stdlib Python
+            cls.summary["skolem_executable_witnesses"] = {
+                "convention_reversal_witness": auditor.verify_skolem_convention_reversal_witness(),
+                "order6_ouaknine_worrell_critical_witness": auditor.construct_order6_critical_positivity_witness(),
+                "frontier_order5_tower_metrics": auditor.compute_skolem_tower_metrics(),
+            }
+
+    def test_all_41_files_scanned(self) -> None:
+        self.assertEqual(self.summary["files_audited"], 41)
+        self.assertEqual(self.summary["total_lines"], 7424)
+        self.assertGreaterEqual(self.summary["total_declarations"], 1100)
+        self.assertEqual(self.summary["ollama_vram_gb"], 0.0)
+
+    def test_head_to_head_tcc_vs_openai_math(self) -> None:
+        h2h = self.summary["head_to_head_vs_openai_math"]
+        self.assertEqual(h2h["alpoge_TCC_EPSILON_UNVERIFIED"], 0)
+        self.assertEqual(h2h["alpoge_TCC_FORALL_CONTINUATION_VACUITY"], 0)
+        self.assertEqual(h2h["alpoge_TCC_AUTOIMPLICIT_MISSING"], 1)
+
+        # Verify ArtinHolomorphy.lean is the exact 1/41 file omitting autoImplicit=false
+        artin = next(f for f in self.summary["files"] if f["file_name"] == "ArtinHolomorphy.lean")
+        self.assertFalse(artin["auto_implicit_false"])
+        self.assertTrue(artin["uses_module_system"])
+
+    def test_dual_recurrence_convention_reversal(self) -> None:
+        rev = self.summary["skolem_executable_witnesses"]["convention_reversal_witness"]
+        self.assertTrue(rev["reversed_equivalence_holds_100pct"])
+        self.assertTrue(rev["unreversed_diverges_on_asymmetric_coeffs"])
+
+    def test_order6_ouaknine_worrell_critical_witness(self) -> None:
+        w = self.summary["skolem_executable_witnesses"]["order6_ouaknine_worrell_critical_witness"]
+        self.assertEqual(w["order"], 6)
+        self.assertEqual(w["dominant_count"], 6)
+        self.assertTrue(w["closed_form_matches_lrs_30_steps"])
+        self.assertTrue(w["closed_form_B1_matches_lrs_30_steps"])
+        self.assertEqual(w["u8_exact_B24"], 52969170756096)
+        self.assertEqual(w["first_negative_index_B24"], 1345)
+        self.assertEqual(w["init_6_unit_kick_B1"], [0, 824, 57264, 280104, 22933344, 2428840984])
+        self.assertTrue(w["B1_strictly_positive_exact_bigint_10000"])
+        self.assertIsNone(w["first_nonpositive_index_B1_through_10000"])
+        self.assertEqual(w["min_normalized_B1_index_n_1_to_10000"], 1345)
+        self.assertTrue(w["coeff_0_nonzero"])
+        self.assertTrue(w["inside_IsCriticalClass_7"])
+        self.assertFalse(w["is_oscillating_class"])
+        self.assertFalse(w["is_stable_class"])
+        self.assertLess(w["critical_ratio_B24_over_A_at_L1"], 7.0)
+        self.assertLess(w["critical_ratio_B1_over_A_at_L1"], 7.0)
+
+    def test_frontier_order5_tower_metrics(self) -> None:
+        tm = self.summary["skolem_executable_witnesses"]["frontier_order5_tower_metrics"]
+        self.assertEqual(tm["frontier_order_N"], 5)
+        self.assertIn("tower_6(570)", tm["skolemExplicit_5_1_tower"])
+        self.assertEqual(tm["signsExplicit_5_1_tower"], "tower_7(611)")
+        self.assertFalse(tm["physically_executable_by_direct_enumeration"])
+
+    def test_lean_bridge_source_hygiene_and_prefix_lock(self) -> None:
+        bridge_dir = ROOT / "lean_skolem_bridge"
+        chal = (bridge_dir / "Challenge.lean").read_text(encoding="utf-8")
+        sol = (bridge_dir / "Solution.lean").read_text(encoding="utf-8")
+        marker = "theorem skolem_periodic_implies_canonical_resolution"
+
+        chal_body = chal.split("namespace SkolemSpecBridge", 1)[1]
+        sol_body = sol.split("namespace SkolemSpecBridge", 1)[1]
+        chal_prefix = chal_body.split(marker, 1)[0] + marker
+        self.assertTrue(sol_body.startswith(chal_prefix))
+
+        # Solution.lean and SkolemBridge.lean must contain zero non-comment sorry / native_decide
+        for lean_name in ("Solution.lean", "SkolemBridge.lean"):
+            clean = auditor.strip_lean_comments_preserve_newlines(
+                (bridge_dir / lean_name).read_text(encoding="utf-8")
+            )
+            self.assertNotRegex(clean, r"\bsorry\b")
+            self.assertNotRegex(clean, r"\bnative_decide\b")
+            self.assertNotRegex(clean, r"\baxiom\b")
+
+    def test_project03_replay_harness_ram_fence_and_dry_run(self) -> None:
+        cfg = replay.build_project03_comparator_config()
+        self.assertIn("SkolemProblem.statement", cfg["theorem_names"])
+        self.assertIn("SkolemProblem.Arithmetic.Roth.Subspace.SkolemZeroSet", cfg["definition_names"])
+
+        proc = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "replay_alpoge_project03_6kernel.py"), "--target", "project-03", "--dry-run"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        payload = json.loads(proc.stdout)
+        self.assertTrue(payload["execution"]["dry_run"])
+
+
+if __name__ == "__main__":
+    unittest.main()

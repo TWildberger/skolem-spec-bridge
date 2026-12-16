@@ -1,0 +1,1592 @@
+{
+  "corpus": "nielsr/alpoge-lean-statements (alpoge-dec14 specification boundary)",
+  "files_audited": 41,
+  "total_lines": 7424,
+  "total_declarations": 1162,
+  "runtime_ms": 2828.181,
+  "ollama_vram_gb": 0.0,
+  "head_to_head_vs_openai_math": {
+    "alpoge_files": 41,
+    "alpoge_TCC_EPSILON_UNVERIFIED": 0,
+    "alpoge_TCC_FORALL_CONTINUATION_VACUITY": 0,
+    "alpoge_TCC_AUTOIMPLICIT_MISSING": 1,
+    "openai_math_challenges": 13,
+    "openai_math_TCC_EPSILON_UNVERIFIED": 1,
+    "openai_math_TCC_FORALL_CONTINUATION_VACUITY": 1,
+    "openai_math_TCC_UNIFORMITY_COST_GAP": 2,
+    "openai_math_TCC_VERIFIER_CONFIG_WEAKENING": 13
+  },
+  "distribution_by_tcb_tier": {
+    "MEDIUM_TCB (80-220 LOC)": 14,
+    "LOW_TCB (<80 LOC)": 14,
+    "HIGH_TCB (>220 LOC)": 13
+  },
+  "distribution_by_bound_complexity": {
+    "PowerTower": 9,
+    "MultiExponential": 5,
+    "SingleExponentialOrPoly": 7,
+    "Ackermann": 15,
+    "Qualitative": 5
+  },
+  "distribution_by_computability_kind": {
+    "ExplicitBoundOnly": 27,
+    "QualitativeOrExistential": 5,
+    "Computable": 8,
+    "Partrec": 1
+  },
+  "diagnostic_code_counts": {
+    "TCC-AUTOIMPLICIT-MISSING": 1,
+    "SPEC-UNIVERSE-PINNED-TYPE0": 55,
+    "SPEC-TOTALIZATION-SINF": 12,
+    "SPEC-BESPOKE-AG-TCB": 13,
+    "SPEC-PARTREC-PROMISE-TERMINATION": 1,
+    "SPEC-POSITIVITY-SCOPE-CARVEOUT": 1,
+    "SPEC-PROMISE-DECISION": 1,
+    "SPEC-CONVENTION-ZERO-MODULUS": 1,
+    "SPEC-CONVENTION-DUAL-INDEXING": 1,
+    "SPEC-TOTALIZATION-EXTEND": 1
+  },
+  "skolem_executable_witnesses": {
+    "convention_reversal_witness": {
+      "cases_tested": 3,
+      "steps_per_case": 35,
+      "reversed_equivalence_holds_100pct": true,
+      "unreversed_diverges_on_asymmetric_coeffs": true
+    },
+    "order6_ouaknine_worrell_critical_witness": {
+      "order": 6,
+      "char_poly_ascending": [
+        244140625,
+        -8593750,
+        419375,
+        -37300,
+        671,
+        -22,
+        1
+      ],
+      "recurrence_a_coeffs": [
+        -244140625,
+        8593750,
+        -419375,
+        37300,
+        -671,
+        22
+      ],
+      "init_6": [
+        0,
+        1376,
+        49536,
+        43296,
+        31078656,
+        2462811616
+      ],
+      "init_6_unit_kick_B1": [
+        0,
+        824,
+        57264,
+        280104,
+        22933344,
+        2428840984
+      ],
+      "u8_exact_B24": 52969170756096,
+      "exact_bigint_sign_scan_steps": 10000,
+      "first_negative_index_B24": 1345,
+      "first_nonpositive_index_B1_through_10000": null,
+      "closed_form_matches_lrs_30_steps": true,
+      "closed_form_B1_matches_lrs_30_steps": true,
+      "coeff_0_nonzero": true,
+      "dominant_modulus_base": 25,
+      "dominant_roots": [
+        "25 (mult 2)",
+        "-7 + 24i (mult 2)",
+        "-7 - 24i (mult 2)"
+      ],
+      "dominant_count": 6,
+      "dominant_lead_nonnegative_for_all_m": true,
+      "is_oscillating_class": false,
+      "is_stable_class": false,
+      "critical_ratio_B24_over_A_at_L1": 0.96,
+      "critical_ratio_B1_over_A_at_L1": 0.04,
+      "alpoge_critical_cutoff_c": 7.0,
+      "two_pi_dirichlet_oscillation_threshold": 6.283185,
+      "inside_IsCriticalClass_7": true,
+      "excluded_from_IsTameClass": true,
+      "normalized_B24_at_first_negative_1345": -0.007216,
+      "min_normalized_B1_n_1_to_10000": 0.00268571,
+      "min_normalized_B1_index_n_1_to_10000": 1345,
+      "B1_strictly_positive_exact_bigint_10000": true
+    },
+    "frontier_order5_tower_metrics": {
+      "frontier_order_N": 5,
+      "height_bound_M": 1,
+      "N_factorial": 120,
+      "skolemPeriod_5_formula": "(240^121)!",
+      "log10_of_period_factorial_argument": 288.006,
+      "skolemExplicit_5_1_tower": " >= tower_6(570)",
+      "signsExplicit_5_1_tower": "tower_7(611)",
+      "physically_executable_by_direct_enumeration": false
+    }
+  },
+  "files": [
+    {
+      "file_name": "AbcInequalityFields.lean",
+      "line_count": 89,
+      "decl_count": 9,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "PowerTower",
+      "max_ack_level": null,
+      "max_tower_height": 2,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "AbcInequalityRationals.lean",
+      "line_count": 51,
+      "decl_count": 6,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "PowerTower",
+      "max_ack_level": null,
+      "max_tower_height": 3,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "AbcInequalityRelative.lean",
+      "line_count": 72,
+      "decl_count": 13,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "MultiExponential",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "ArtinHolomorphy.lean",
+      "line_count": 62,
+      "decl_count": 6,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": false,
+      "relaxed_auto_implicit_false": false,
+      "uses_module_system": true,
+      "computability_kind": "QualitativeOrExistential",
+      "bound_complexity_tier": "SingleExponentialOrPoly",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": [
+        {
+          "code": "TCC-AUTOIMPLICIT-MISSING",
+          "category": "OPTION_HYGIENE",
+          "severity": "MEDIUM",
+          "file_name": "ArtinHolomorphy.lean",
+          "line": 1,
+          "symbol": "set_option",
+          "detail": "Omits explicit `set_option autoImplicit false` / `relaxedAutoImplicit false` (uses Lean `module` header)."
+        }
+      ]
+    },
+    {
+      "file_name": "BogomolovMiyaokaYau.lean",
+      "line_count": 331,
+      "decl_count": 49,
+      "structure_inductive_count": 3,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "Computable",
+      "bound_complexity_tier": "SingleExponentialOrPoly",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 18,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 22,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 26,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 75,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 117,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 135,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 143,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 146,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 154,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 158,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 169,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 185,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 189,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 191,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 213,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 214,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 220,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 230,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 242,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 247,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 250,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 266,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 268,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 275,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 300,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 247,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "BogomolovMiyaokaYau.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (331 lines, 49 declarations, 3 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "BombieriLangConjecture.lean",
+      "line_count": 228,
+      "decl_count": 32,
+      "structure_inductive_count": 2,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 17,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "BombieriLangConjecture.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (228 lines, 32 declarations, 2 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "BombieriLangHeights.lean",
+      "line_count": 428,
+      "decl_count": 67,
+      "structure_inductive_count": 3,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "Partrec",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 21,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-PARTREC-PROMISE-TERMINATION",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "MEDIUM",
+          "file_name": "BombieriLangHeights.lean",
+          "line": 402,
+          "symbol": "HyperbolicAlgorithm",
+          "detail": "`HyperbolicAlgorithm` uses partial recursive `f : ... \u2192. \u2115` (`Partrec f`) guaranteed to halt (`\u2203 C \u2208 f ...`) only when the semantic complex-analytic premise `HyperbolicModulo` holds (halting undefined off-promise)."
+        },
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "BombieriLangHeights.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (428 lines, 67 declarations, 3 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "BombieriLangHypersurface.lean",
+      "line_count": 194,
+      "decl_count": 26,
+      "structure_inductive_count": 1,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 19,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "ClassGroupsAndFields.lean",
+      "line_count": 142,
+      "decl_count": 21,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "PowerTower",
+      "max_ack_level": null,
+      "max_tower_height": 6,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "DedekindConjecture.lean",
+      "line_count": 26,
+      "decl_count": 4,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "QualitativeOrExistential",
+      "bound_complexity_tier": "Qualitative",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "EffectiveFaltings.lean",
+      "line_count": 124,
+      "decl_count": 16,
+      "structure_inductive_count": 2,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "Computable",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 17,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "EffectiveFaltingsCosets.lean",
+      "line_count": 433,
+      "decl_count": 63,
+      "structure_inductive_count": 4,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "Computable",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 18,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "EffectiveFaltingsCosets.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (433 lines, 63 declarations, 4 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "EffectiveMordell.lean",
+      "line_count": 123,
+      "decl_count": 18,
+      "structure_inductive_count": 1,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "SingleExponentialOrPoly",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "EffectiveMordell.lean",
+          "line": 65,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "EffectiveMordell.lean",
+          "line": 69,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "EffectiveMordell.lean",
+          "line": 73,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        }
+      ]
+    },
+    {
+      "file_name": "EffectiveMordellSharp.lean",
+      "line_count": 126,
+      "decl_count": 19,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "SingleExponentialOrPoly",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "EffectiveRidout.lean",
+      "line_count": 55,
+      "decl_count": 8,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "MultiExponential",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "EffectiveRoth.lean",
+      "line_count": 29,
+      "decl_count": 4,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "SingleExponentialOrPoly",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "EffectiveShafarevich.lean",
+      "line_count": 104,
+      "decl_count": 15,
+      "structure_inductive_count": 1,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 28,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "EffectiveShafarevich.lean",
+          "line": 45,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "EffectiveShafarevich.lean",
+          "line": 49,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "EffectiveShafarevich.lean",
+          "line": 53,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "EffectiveShafarevich.lean",
+          "line": 75,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        }
+      ]
+    },
+    {
+      "file_name": "EffectiveSubspace.lean",
+      "line_count": 77,
+      "decl_count": 12,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "MultiExponential",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "ErdosSzemeredi.lean",
+      "line_count": 65,
+      "decl_count": 9,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "PowerTower",
+      "max_ack_level": null,
+      "max_tower_height": 9,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "ExtendedRiemannHypothesis.lean",
+      "line_count": 16,
+      "decl_count": 2,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "QualitativeOrExistential",
+      "bound_complexity_tier": "Qualitative",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "FourTermEquation.lean",
+      "line_count": 39,
+      "decl_count": 6,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 13,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "FueterPolyaConjecture.lean",
+      "line_count": 284,
+      "decl_count": 69,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "MultiExponential",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "FueterPolyaConjecture.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (284 lines, 69 declarations, 0 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "FueterPolyaExplicit.lean",
+      "line_count": 21,
+      "decl_count": 3,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "PowerTower",
+      "max_ack_level": null,
+      "max_tower_height": 6,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "HeightConjecture.lean",
+      "line_count": 312,
+      "decl_count": 42,
+      "structure_inductive_count": 3,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 28,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "HeightConjecture.lean",
+          "line": 169,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "HeightConjecture.lean",
+          "line": 181,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "HeightConjecture.lean",
+          "line": 282,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "HeightConjecture.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (312 lines, 42 declarations, 3 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "LangSilvermanConjecture.lean",
+      "line_count": 381,
+      "decl_count": 52,
+      "structure_inductive_count": 4,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 32,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "LangSilvermanConjecture.lean",
+          "line": 222,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "LangSilvermanConjecture.lean",
+          "line": 234,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "LangSilvermanConjecture.lean",
+          "line": 84,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "LangSilvermanConjecture.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (381 lines, 52 declarations, 4 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "MordellPlaneCurves.lean",
+      "line_count": 72,
+      "decl_count": 8,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "SingleExponentialOrPoly",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "PolynomialValues.lean",
+      "line_count": 58,
+      "decl_count": 12,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "QualitativeOrExistential",
+      "bound_complexity_tier": "Qualitative",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "SerreUniformityQuestion.lean",
+      "line_count": 113,
+      "decl_count": 11,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "MultiExponential",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "ShafarevichVarieties.lean",
+      "line_count": 245,
+      "decl_count": 29,
+      "structure_inductive_count": 1,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "Computable",
+      "bound_complexity_tier": "Qualitative",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "ShafarevichVarieties.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (245 lines, 29 declarations, 1 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "SharpMordellConjecture.lean",
+      "line_count": 787,
+      "decl_count": 129,
+      "structure_inductive_count": 6,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "Computable",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 19,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 244,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 248,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 252,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 276,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 321,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 326,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 418,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 473,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 503,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 504,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 529,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 534,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 727,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "SharpMordellConjecture.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (787 lines, 129 declarations, 6 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "SkolemPositivity.lean",
+      "line_count": 215,
+      "decl_count": 39,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "Computable",
+      "bound_complexity_tier": "SingleExponentialOrPoly",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-POSITIVITY-SCOPE-CARVEOUT",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "HIGH",
+          "file_name": "SkolemPositivity.lean",
+          "line": 107,
+          "symbol": "IsTameClass",
+          "detail": "Scope boundary of `PositivityTame`: `IsTameClass` explicitly excludes `dominantCount = 6 \u2227 IsCriticalClass 7` (where `2\u03c0 < 7`; fixing `x` first and using circle density refutes `IsStableClass`) and admits `dominantCount \u2265 8` classes only when already `IsStableClass \u2228 IsOscillatingClass`."
+        },
+        {
+          "code": "SPEC-PROMISE-DECISION",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "MEDIUM",
+          "file_name": "SkolemPositivity.lean",
+          "line": 145,
+          "symbol": "PositivityDecisionOn",
+          "detail": "`PositivityDecisionOn P` and `UltimatePositivityDecisionOn P` certify correctness of `f : List \u2124 \u00d7 List \u2124 \u2192 Bool` only under the unverified semantic promise `ClassesSatisfy P` (e.g., `IsStableClass \u2228 IsOscillatingClass` or `IsTameClass`), without exporting a computable decision procedure for membership in `ClassesSatisfy P`."
+        }
+      ]
+    },
+    {
+      "file_name": "SkolemProblem.lean",
+      "line_count": 183,
+      "decl_count": 28,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "Computable",
+      "bound_complexity_tier": "PowerTower",
+      "max_ack_level": null,
+      "max_tower_height": 7,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-CONVENTION-ZERO-MODULUS",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "INFO",
+          "file_name": "SkolemProblem.lean",
+          "line": 37,
+          "symbol": "SkolemZeroSet",
+          "detail": "Representation convention: `SkolemZeroSet` permits `progression.2 = 0` (where `k % 0 = k` encodes a singleton `{r}`). Our `SkolemSpecBridge` provides a constructive canonicalization to strictly positive periods (`0 < prog.2`) and disjoint sporadic/periodic support from `SkolemZerosPeriodic`."
+        },
+        {
+          "code": "SPEC-CONVENTION-DUAL-INDEXING",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "SkolemProblem.lean",
+          "line": 142,
+          "symbol": "recSeqList_vs_listRecurrence",
+          "detail": "Cross-definition transport obligation: `recSeqList` orders coefficients newest-to-oldest (`Fin.rev`), whereas `listRecurrence` orders oldest-to-newest (`List.zipWith`); concrete cross-instantiation requires `a = c.reverse` (proved for equal-length states in `listRecurrence_reverse_eq_recSeqList`)."
+        }
+      ]
+    },
+    {
+      "file_name": "SzpiroConjecture.lean",
+      "line_count": 195,
+      "decl_count": 32,
+      "structure_inductive_count": 1,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "Computable",
+      "bound_complexity_tier": "PowerTower",
+      "max_ack_level": null,
+      "max_tower_height": 3,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "SzpiroConjecture.lean",
+          "line": 49,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "SzpiroConjecture.lean",
+          "line": 155,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        }
+      ]
+    },
+    {
+      "file_name": "SzpiroConjectureSharp.lean",
+      "line_count": 255,
+      "decl_count": 39,
+      "structure_inductive_count": 1,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "PowerTower",
+      "max_ack_level": null,
+      "max_tower_height": 3,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "SzpiroConjectureSharp.lean",
+          "line": 57,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "SzpiroConjectureSharp.lean",
+          "line": 196,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "SzpiroConjectureSharp.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (255 lines, 39 declarations, 1 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "TorsionConjecture.lean",
+      "line_count": 90,
+      "decl_count": 15,
+      "structure_inductive_count": 1,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 6,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "UniformBombieriLang.lean",
+      "line_count": 104,
+      "decl_count": 13,
+      "structure_inductive_count": 0,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 23,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": []
+    },
+    {
+      "file_name": "UniformMordellCount.lean",
+      "line_count": 75,
+      "decl_count": 13,
+      "structure_inductive_count": 1,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "QualitativeOrExistential",
+      "bound_complexity_tier": "Qualitative",
+      "max_ack_level": null,
+      "max_tower_height": null,
+      "tcb_tier": "LOW_TCB (<80 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "UniformMordellCount.lean",
+          "line": 30,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "UniformMordellCount.lean",
+          "line": 34,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "UniformMordellCount.lean",
+          "line": 38,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        }
+      ]
+    },
+    {
+      "file_name": "UniformMordellCountSharp.lean",
+      "line_count": 118,
+      "decl_count": 19,
+      "structure_inductive_count": 2,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 18,
+      "max_tower_height": null,
+      "tcb_tier": "MEDIUM_TCB (80-220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "UniformMordellCountSharp.lean",
+          "line": 58,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "UniformMordellCountSharp.lean",
+          "line": 62,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "UniformMordellCountSharp.lean",
+          "line": 66,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        }
+      ]
+    },
+    {
+      "file_name": "VojtaConjecture.lean",
+      "line_count": 390,
+      "decl_count": 54,
+      "structure_inductive_count": 5,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "PowerTower",
+      "max_ack_level": null,
+      "max_tower_height": 5,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-UNIVERSE-PINNED-TYPE0",
+          "category": "SCOPE_BOUNDARY",
+          "severity": "INFO",
+          "file_name": "VojtaConjecture.lean",
+          "line": 100,
+          "symbol": "Scheme.{0}",
+          "detail": "Restricts scheme carrier strictly to `Type 0` (`Scheme.{0}`)."
+        },
+        {
+          "code": "SPEC-TOTALIZATION-EXTEND",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "INFO",
+          "file_name": "VojtaConjecture.lean",
+          "line": 127,
+          "symbol": "Function.extend",
+          "detail": "Totalizes rational-function evaluation outside stalk domain to default `0` (guarded downstream by regularity/boundary predicates)."
+        },
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "VojtaConjecture.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (390 lines, 54 declarations, 5 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "ZilberPinkConjecture.lean",
+      "line_count": 315,
+      "decl_count": 71,
+      "structure_inductive_count": 4,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 26,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "ZilberPinkConjecture.lean",
+          "line": 83,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "ZilberPinkConjecture.lean",
+          "line": 130,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "ZilberPinkConjecture.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (315 lines, 71 declarations, 4 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    },
+    {
+      "file_name": "ZilberPinkHeights.lean",
+      "line_count": 397,
+      "decl_count": 79,
+      "structure_inductive_count": 6,
+      "sorry_count": 1,
+      "auto_implicit_false": true,
+      "relaxed_auto_implicit_false": true,
+      "uses_module_system": false,
+      "computability_kind": "ExplicitBoundOnly",
+      "bound_complexity_tier": "Ackermann",
+      "max_ack_level": 26,
+      "max_tower_height": null,
+      "tcb_tier": "HIGH_TCB (>220 LOC)",
+      "diagnostics": [
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "ZilberPinkHeights.lean",
+          "line": 79,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-TOTALIZATION-SINF",
+          "category": "TOTALIZATION_GUARD",
+          "severity": "MEDIUM",
+          "file_name": "ZilberPinkHeights.lean",
+          "line": 107,
+          "symbol": "sInf",
+          "detail": "Uses totalized `sInf` (`sInf \u2205 = 0` on `\u2115`). In `SzpiroConjecture*`, `conductorExponent` applies Ogg-Saito's formula `f + \u03ba.componentCount = W.\u0394.valuation + 1` (which includes wild ramification at `p \u2208 {2, 3}` on a minimal model, unlike `logTameCond` on line 61); validating equivalence to the true conductor exponent requires a two-sided bridge (`IsLeast (oggValues E) (f_true E)`: both `.Nonempty` coverage of `IsTateForm` and ruling out spuriously smaller misclassified candidates)."
+        },
+        {
+          "code": "SPEC-BESPOKE-AG-TCB",
+          "category": "TCB_COMPLEXITY",
+          "severity": "INFO",
+          "file_name": "ZilberPinkHeights.lean",
+          "line": 1,
+          "symbol": "Statement",
+          "detail": "High bespoke specification TCB (397 lines, 79 declarations, 6 custom structures/inductives) outside stock Mathlib."
+        }
+      ]
+    }
+  ]
+}
