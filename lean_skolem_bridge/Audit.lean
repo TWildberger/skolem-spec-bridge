@@ -8,9 +8,10 @@ public meta import Lean.Util.CollectAxioms
 # Compile-Time Transitive Axiom & Byte-Prefix Template Audit (`Audit.lean`)
 
 Verifies at elaboration time that:
-1. All five exported theorems in `Solution.lean` depend solely on standard foundational axioms
-   inside `{propext, Classical.choice, Quot.sound}` — with **zero `sorryAx`** and **zero
-   `Lean.ofReduceBool` (`native_decide`)**!
+1. All six exported challenge theorems (plus the minimal-order-6 Hankel certificate) in `Solution.lean`
+   depend solely on standard foundational axioms inside `{propext, Classical.choice, Quot.sound}` —
+   with **zero `sorryAx`**, **zero `Lean.ofReduceBool` (`native_decide`)**, and **zero `Classical.choice`**
+   on the constructive periodicity-to-canonical-decider bridge!
 2. `Challenge.lean` and `Solution.lean` share a byte-identical declaration block for every
    specification definition up to the first theorem proof body.
 -/
@@ -29,7 +30,17 @@ run_cmd do
     ``SkolemSpecBridge.unconditional_order_le_one_periodic,
     ``SkolemSpecBridge.unconditional_order_two_signed_shift_periodic,
     ``SkolemSpecBridge.order6_pythagorean_critical_witness_audit,
-    ``SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent
+    ``SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent,
+    ``SkolemSpecBridge.order6_unit_kick_first_negative_minimality_and_composite_multiple,
+    ``SkolemSpecBridge.order6_variant_c_first_and_second_negative_indices,
+    ``SkolemSpecBridge.order6_unit_kick_hankel_det_mod7_eq_six,
+    ``SkolemSpecBridge.order6_variant_c_hankel_det_mod11_nonzero
+  ]
+  let choiceFreeTargets : List Name := [
+    ``SkolemSpecBridge.skolem_periodic_implies_canonical_resolution,
+    ``SkolemSpecBridge.listRecurrence_reverse_eq_recSeqList,
+    ``SkolemSpecBridge.unconditional_order_le_one_periodic,
+    ``SkolemSpecBridge.unconditional_order_two_signed_shift_periodic
   ]
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   for thm in targets do
@@ -37,6 +48,8 @@ run_cmd do
     for ax in axioms do
       if ax ∉ allowed then
         throwError m!"Disallowed axiom in {thm}: {ax}"
+    if thm ∈ choiceFreeTargets && axioms.contains ``Classical.choice then
+      throwError m!"Constructive theorem {thm} unexpectedly depends on Classical.choice!"
   let thisFile : System.FilePath := ⟨← getFileName⟩
   let baseDir : System.FilePath := thisFile.parent.getD ⟨"."⟩
   let chalSrc ← IO.FS.readFile (baseDir / "Challenge.lean")
@@ -59,3 +72,7 @@ run_cmd do
 #print axioms SkolemSpecBridge.unconditional_order_two_signed_shift_periodic
 #print axioms SkolemSpecBridge.order6_pythagorean_critical_witness_audit
 #print axioms SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent
+#print axioms SkolemSpecBridge.order6_unit_kick_first_negative_minimality_and_composite_multiple
+#print axioms SkolemSpecBridge.order6_variant_c_first_and_second_negative_indices
+#print axioms SkolemSpecBridge.order6_unit_kick_hankel_det_mod7_eq_six
+#print axioms SkolemSpecBridge.order6_variant_c_hankel_det_mod11_nonzero

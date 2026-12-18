@@ -105,11 +105,14 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
         chal_prefix = chal_body.split(marker, 1)[0] + marker
         self.assertTrue(sol_body.startswith(chal_prefix))
 
-        # Solution.lean, SkolemBridge.lean, and Order6NotTameClass.lean must contain zero non-comment sorry / native_decide / axiom
+        # All proof modules must contain zero non-comment sorry / native_decide / axiom
         checked_lean_files = [
+            bridge_dir / "MinimalityAlgebra.lean",
+            bridge_dir / "MinimalityData.lean",
             bridge_dir / "Solution.lean",
             bridge_dir / "SkolemBridge.lean",
             ROOT / "mathlib_proofs" / "Order6NotTameClass.lean",
+            ROOT / "mathlib_proofs" / "Order6ExactThresholdEquivalence.lean",
         ]
         for lean_path in checked_lean_files:
             self.assertTrue(lean_path.is_file(), f"Missing expected Lean proof module: {lean_path}")
@@ -121,10 +124,22 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
             self.assertNotRegex(clean, r"\baxiom\b")
 
         comp_cfg = json.loads((bridge_dir / "comparator.json").read_text(encoding="utf-8"))
-        self.assertIn(
+        for expected_thm in (
             "SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent",
-            comp_cfg["theorem_names"],
-        )
+            "SkolemSpecBridge.order6_unit_kick_first_negative_minimality_and_composite_multiple",
+            "SkolemSpecBridge.order6_variant_c_first_and_second_negative_indices",
+        ):
+            self.assertIn(expected_thm, comp_cfg["theorem_names"])
+
+        thresh_witness_path = ROOT / "results" / "ouaknine_exact_threshold_witnesses.json"
+        self.assertTrue(thresh_witness_path.is_file())
+        tw = json.loads(thresh_witness_path.read_text(encoding="utf-8"))
+        self.assertEqual(tw["borderline_a_next_lt_25_pi_but_lambda_gt_tau_up_to_3300"], [3241])
+        self.assertTrue(tw["witness_q3241_borderline"]["u_n_strictly_negative"])
+        self.assertTrue(tw["witness_q3241_borderline"]["a_next_lt_25_pi"])
+        self.assertTrue(tw["witness_q3241_borderline"]["lambda_gt_tau_q"])
+        self.assertTrue(tw["witness_2_mul_q497"]["u_n_strictly_negative"])
+        self.assertFalse(tw["witness_3_mul_q497"]["u_n_strictly_negative"])
 
     def test_project03_replay_harness_ram_fence_and_dry_run(self) -> None:
         cfg = replay.build_project03_comparator_config()

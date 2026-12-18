@@ -191,6 +191,35 @@ continued-fraction convergent denominator of `arg(((3 + 4i)/5)^2) / (2π) = 1/4 
 def order6UnitKickFirstNegIndex : Nat :=
   927749601576164113377579318566021038628282292796874793041785596155201
 
+/-- Exact 242-digit 497th continued-fraction convergent denominator `q_497` of
+`arg(((3 + 4i)/5)^2) / (2π) = 1/4 + arctan(1/7)/π` (`a_498 = 353 > 100π ≈ 314.16`),
+for which both `q_497` and the composite non-convergent multiple `2 * q_497` yield
+strictly negative values of Variant B (`u_{2 * q_497} < 0`, noted by Joël Ouaknine). -/
+def order6UnitKickQ497 : Nat :=
+  14007980762919507085728847408816386071513777694525636633256978017958608436114888769318458492081015971364877885989588937161820262687582272552449628448467803922924631981891069180605087338344641480914803445471512499994552182142976782292630783022
+
+/-- Initial values `u_0 .. u_5` for inhomogeneous Variant C (`z_0 = (5 + 12i)/13`),
+shifting the phase target off `0` so `u_0 = 188 > 0` while remaining strictly inside
+`IsCriticalClass 7` (`A = 13 * 25 = 325`, `|B_1| = 13 < 7 * 325`). -/
+def order6VariantCInit : List Int :=
+  [188, 3804, 1114044, 26598684, 321724, 23747587164]
+
+/-- Closed-form integer expression
+`(25 * n + 25) * (13 * 25^n - (5 * Re(γ^n) + 12 * Im(γ^n))) + (5 * Im(γ^n) - 12 * Re(γ^n))`
+for inhomogeneous Variant C (`z_0 = (5 + 12i)/13`). -/
+def order6VariantCClosedForm (n : Nat) : Int :=
+  let g := gaussianPythagoreanPow n
+  (25 * (n : Int) + 25) * (13 * (25 : Int) ^ n - (5 * g.1 + 12 * g.2)) + (5 * g.2 - 12 * g.1)
+
+/-- Exact first negative index `27,513,881` of inhomogeneous Variant C. -/
+def order6VariantCFirstNegIndex : Nat :=
+  27513881
+
+/-- Exact second negative index `1,563,788,298,087` of inhomogeneous Variant C
+(identified by Joël Ouaknine). -/
+def order6VariantCSecondNegIndex : Nat :=
+  1563788298087
+
 /-- **Challenge Theorem 1 (Constructive Kernel Implication Bridge):**
 `SkolemZerosPeriodic P B` constructively implies `RefCanonicalSkolemResolution P B` without
 `Classical.choice`. -/
@@ -265,6 +294,48 @@ theorem order6_unit_kick_negative_at_69_digit_convergent :
         order6UnitKickClosedForm n) ∧
     listRecurrence order6PythagoreanCoeffs order6UnitKickInit
       order6UnitKickFirstNegIndex < 0 := by
+  sorry
+
+/-- **Challenge Theorem 7 (Exact 69-Digit First-Negative Minimality & 242-Digit Composite Multiple):**
+Proves end-to-end in pure `Init` that:
+1. `u_0 = 0`;
+2. `u_n > 0` for **every** integer index `1 ≤ n < q_149` across all `9.277 × 10^68` steps,
+   certifying that the 69-digit convergent `order6UnitKickFirstNegIndex` (`q_149`) is the
+   **exact first** negative index of Variant B (`B_0 = 1`);
+3. `u_{q_149} < 0`; and
+4. Variant B is also strictly negative at the 242-digit composite non-convergent multiple
+   `2 * q_497` (`2 * order6UnitKickQ497`, where `a_498 = 353 > 4 * 25π`). -/
+theorem order6_unit_kick_first_negative_minimality_and_composite_multiple :
+    listRecurrence order6PythagoreanCoeffs order6UnitKickInit 0 = 0 ∧
+    (∀ n : Nat, 1 ≤ n → n < order6UnitKickFirstNegIndex →
+      0 < listRecurrence order6PythagoreanCoeffs order6UnitKickInit n) ∧
+    listRecurrence order6PythagoreanCoeffs order6UnitKickInit
+      order6UnitKickFirstNegIndex < 0 ∧
+    listRecurrence order6PythagoreanCoeffs order6UnitKickInit
+      (2 * order6UnitKickQ497) < 0 := by
+  sorry
+
+/-- **Challenge Theorem 8 (All-`n` Closed Form & Exact 1st and 2nd Negative Indices of Variant C):**
+Proves end-to-end in pure `Init` that inhomogeneous Variant C (`u_0 = 188 > 0`, shifting the
+phase target to `arg((5 + 12i)/13)`):
+1. Matches `order6VariantCClosedForm n` for **every** `n : Nat`;
+2. Satisfies `u_n > 0` for **every** `0 ≤ n < 27,513,881` and flips strictly negative at
+   `order6VariantCFirstNegIndex = 27,513,881` (exact 1st negative index);
+3. Satisfies `u_n > 0` for **every** `27,513,881 < n < 1,563,788,298,087` across `1.56 × 10^12`
+   steps and flips strictly negative again at `order6VariantCSecondNegIndex = 1,563,788,298,087`
+   (exact 2nd negative index). -/
+theorem order6_variant_c_first_and_second_negative_indices :
+    (∀ n : Nat,
+      listRecurrence order6PythagoreanCoeffs order6VariantCInit n =
+        order6VariantCClosedForm n) ∧
+    (∀ n : Nat, n < order6VariantCFirstNegIndex →
+      0 < listRecurrence order6PythagoreanCoeffs order6VariantCInit n) ∧
+    listRecurrence order6PythagoreanCoeffs order6VariantCInit
+      order6VariantCFirstNegIndex < 0 ∧
+    (∀ n : Nat, order6VariantCFirstNegIndex < n → n < order6VariantCSecondNegIndex →
+      0 < listRecurrence order6PythagoreanCoeffs order6VariantCInit n) ∧
+    listRecurrence order6PythagoreanCoeffs order6VariantCInit
+      order6VariantCSecondNegIndex < 0 := by
   sorry
 
 end SkolemSpecBridge

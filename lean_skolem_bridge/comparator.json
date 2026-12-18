@@ -7,7 +7,9 @@
     "SkolemSpecBridge.unconditional_order_le_one_periodic",
     "SkolemSpecBridge.unconditional_order_two_signed_shift_periodic",
     "SkolemSpecBridge.order6_pythagorean_critical_witness_audit",
-    "SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent"
+    "SkolemSpecBridge.order6_unit_kick_negative_at_69_digit_convergent",
+    "SkolemSpecBridge.order6_unit_kick_first_negative_minimality_and_composite_multiple",
+    "SkolemSpecBridge.order6_variant_c_first_and_second_negative_indices"
   ],
   "permitted_axioms": [
     "propext",

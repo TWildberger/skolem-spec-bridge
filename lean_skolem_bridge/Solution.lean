@@ -1,10 +1,12 @@
 module
 
+import MinimalityData
+
 /-!
-# Verified Solution Discharging All Five Skolem Specification & Audit Challenges (`Solution.lean`)
+# Verified Solution Discharging All Eight Skolem Specification & Audit Challenges (`Solution.lean`)
 
 Public definitions match `Challenge.lean` byte-for-byte up to the first theorem header, and all
-five challenge theorems are proved with zero `sorry`, zero custom axioms outside standard Lean
+eight challenge theorems are proved with zero `sorry`, zero custom axioms outside standard Lean
 foundations, and zero `native_decide`.
 -/
 
@@ -168,6 +170,35 @@ continued-fraction convergent denominator of `arg(((3 + 4i)/5)^2) / (2π) = 1/4 
 def order6UnitKickFirstNegIndex : Nat :=
   927749601576164113377579318566021038628282292796874793041785596155201
 
+/-- Exact 242-digit 497th continued-fraction convergent denominator `q_497` of
+`arg(((3 + 4i)/5)^2) / (2π) = 1/4 + arctan(1/7)/π` (`a_498 = 353 > 100π ≈ 314.16`),
+for which both `q_497` and the composite non-convergent multiple `2 * q_497` yield
+strictly negative values of Variant B (`u_{2 * q_497} < 0`, noted by Joël Ouaknine). -/
+def order6UnitKickQ497 : Nat :=
+  14007980762919507085728847408816386071513777694525636633256978017958608436114888769318458492081015971364877885989588937161820262687582272552449628448467803922924631981891069180605087338344641480914803445471512499994552182142976782292630783022
+
+/-- Initial values `u_0 .. u_5` for inhomogeneous Variant C (`z_0 = (5 + 12i)/13`),
+shifting the phase target off `0` so `u_0 = 188 > 0` while remaining strictly inside
+`IsCriticalClass 7` (`A = 13 * 25 = 325`, `|B_1| = 13 < 7 * 325`). -/
+def order6VariantCInit : List Int :=
+  [188, 3804, 1114044, 26598684, 321724, 23747587164]
+
+/-- Closed-form integer expression
+`(25 * n + 25) * (13 * 25^n - (5 * Re(γ^n) + 12 * Im(γ^n))) + (5 * Im(γ^n) - 12 * Re(γ^n))`
+for inhomogeneous Variant C (`z_0 = (5 + 12i)/13`). -/
+def order6VariantCClosedForm (n : Nat) : Int :=
+  let g := gaussianPythagoreanPow n
+  (25 * (n : Int) + 25) * (13 * (25 : Int) ^ n - (5 * g.1 + 12 * g.2)) + (5 * g.2 - 12 * g.1)
+
+/-- Exact first negative index `27,513,881` of inhomogeneous Variant C. -/
+def order6VariantCFirstNegIndex : Nat :=
+  27513881
+
+/-- Exact second negative index `1,563,788,298,087` of inhomogeneous Variant C
+(identified by Joël Ouaknine). -/
+def order6VariantCSecondNegIndex : Nat :=
+  1563788298087
+
 /-- **Challenge Theorem 1 (Constructive Kernel Implication Bridge):**
 `SkolemZerosPeriodic P B` constructively implies `RefCanonicalSkolemResolution P B` without
 `Classical.choice`. -/
@@ -258,7 +289,7 @@ theorem skolem_periodic_implies_canonical_resolution
           (hInit p.1 p.2)
           hex
       dsimp only at hk'le ⊢
-      exact ⟨k', by omega, hk'0⟩
+      exact ⟨k', Nat.lt_succ_of_le hk'le, hk'0⟩
   · intro p
     obtain ⟨hLpos, hZ⟩ :=
       hPer p.1.length (pairHeight p.1 p.2)
@@ -1303,5 +1334,222 @@ theorem order6_unit_kick_negative_at_69_digit_convergent :
   refine ⟨order6_unit_kick_listRecurrence_eq_closedForm, ?_⟩
   rw [order6_unit_kick_listRecurrence_eq_closedForm]
   exact closedForm_neg_of_ballValid order6UnitKickFirstNegIndex bState23 bState23_valid hCertNeg
+
+/-- Exact `6 × 6` integer Hankel determinant of a sequence `u : Nat → Int` modulo `7`,
+expanded along permutations so minimal recurrence order `6` is kernel-certified in pure `Init`. -/
+def hankel6DetMod7 (u : Nat → Int) : Int :=
+  let a : Nat → Nat → Int := fun i j => (u (i + j)).emod 7
+  let det3 (r0 r1 r2 c0 c1 c2 : Nat) : Int :=
+    a r0 c0 * (a r1 c1 * a r2 c2 - a r1 c2 * a r2 c1) -
+    a r0 c1 * (a r1 c0 * a r2 c2 - a r1 c2 * a r2 c0) +
+    a r0 c2 * (a r1 c0 * a r2 c1 - a r1 c1 * a r2 c0)
+  -- Laplace 3×3 expansion along rows {0, 1, 2} over all 20 3-element column subsets of {0..5}
+  let term (c0 c1 c2 d0 d1 d2 sgn : Int) (ic0 ic1 ic2 id0 id1 id2 : Nat) : Int :=
+    let _ := (c0, c1, c2, d0, d1, d2)
+    sgn * det3 0 1 2 ic0 ic1 ic2 * det3 3 4 5 id0 id1 id2
+  let raw :=
+    term 0 1 2 3 4 5   1  0 1 2 3 4 5 +
+    term 0 1 3 2 4 5 (-1) 0 1 3 2 4 5 +
+    term 0 1 4 2 3 5   1  0 1 4 2 3 5 +
+    term 0 1 5 2 3 4 (-1) 0 1 5 2 3 4 +
+    term 0 2 3 1 4 5   1  0 2 3 1 4 5 +
+    term 0 2 4 1 3 5 (-1) 0 2 4 1 3 5 +
+    term 0 2 5 1 3 4   1  0 2 5 1 3 4 +
+    term 0 3 4 1 2 5   1  0 3 4 1 2 5 +
+    term 0 3 5 1 2 4 (-1) 0 3 5 1 2 4 +
+    term 0 4 5 1 2 3   1  0 4 5 1 2 3 +
+    term 1 2 3 0 4 5 (-1) 1 2 3 0 4 5 +
+    term 1 2 4 0 3 5   1  1 2 4 0 3 5 +
+    term 1 2 5 0 3 4 (-1) 1 2 5 0 3 4 +
+    term 1 3 4 0 2 5 (-1) 1 3 4 0 2 5 +
+    term 1 3 5 0 2 4   1  1 3 5 0 2 4 +
+    term 1 4 5 0 2 3 (-1) 1 4 5 0 2 3 +
+    term 2 3 4 0 1 5   1  2 3 4 0 1 5 +
+    term 2 3 5 0 1 4 (-1) 2 3 5 0 1 4 +
+    term 2 4 5 0 1 3   1  2 4 5 0 1 3 +
+    term 3 4 5 0 1 2 (-1) 3 4 5 0 1 2
+  raw.emod 7
+
+/-- **Minimal Order-6 Hankel Certificate (`det H ≡ 6 mod 7`):**
+Certifies that the `6 × 6` Hankel matrix `H_{i,j} = u_{i+j}` (`0 ≤ i, j < 6`) of Variant B (`B_0 = 1`)
+has determinant congruent to `6 ≠ 0 (mod 7)`, proving full rank `6` over `ℚ` and ruling out any
+lower-order (`≤ 5`) linear recurrence representation. -/
+theorem order6_unit_kick_hankel_det_mod7_eq_six :
+    hankel6DetMod7 (listRecurrence order6PythagoreanCoeffs order6UnitKickInit) = 6 ∧
+    hankel6DetMod7 (listRecurrence order6PythagoreanCoeffs order6UnitKickInit) ≠ 0 := by
+  decide
+
+/-! ## Challenge Theorems 7 & 8: 69-Digit Minimality, Composite Multiple `2 * q_497`, and Variant C -/
+
+private theorem gPow_eq_gaussianPythagoreanPow :
+    ∀ n : Nat, Minimality.gPow n = gaussianPythagoreanPow n
+  | 0 => rfl
+  | n + 1 => by
+      simp only [Minimality.gPow, gaussianPythagoreanPow, gPow_eq_gaussianPythagoreanPow n]
+
+private theorem unitKickCF_eq_closedForm (n : Nat) :
+    Minimality.unitKickCF n = order6UnitKickClosedForm n := by
+  unfold Minimality.unitKickCF Minimality.pow25 order6UnitKickClosedForm
+  rw [gPow_eq_gaussianPythagoreanPow n]
+
+private theorem variantCCF_eq_closedForm (n : Nat) :
+    Minimality.variantCCF n = order6VariantCClosedForm n := by
+  unfold Minimality.variantCCF Minimality.pow25 order6VariantCClosedForm
+  rw [gPow_eq_gaussianPythagoreanPow n]
+
+private theorem order6_variant_c_step_eq (n : Nat) :
+    order6VariantCClosedForm (n + 6) =
+      -244140625 * order6VariantCClosedForm n +
+      8593750 * order6VariantCClosedForm (n + 1) +
+      (-419375) * order6VariantCClosedForm (n + 2) +
+      37300 * order6VariantCClosedForm (n + 3) +
+      (-671) * order6VariantCClosedForm (n + 4) +
+      22 * order6VariantCClosedForm (n + 5) := by
+  unfold order6VariantCClosedForm
+  have hp1 : (25 : Int) ^ (n + 1) = (25 : Int) ^ n * 25 := Int.pow_succ 25 n
+  have hp2 : (25 : Int) ^ (n + 2) = (25 : Int) ^ (n + 1) * 25 := Int.pow_succ 25 (n + 1)
+  have hp3 : (25 : Int) ^ (n + 3) = (25 : Int) ^ (n + 2) * 25 := Int.pow_succ 25 (n + 2)
+  have hp4 : (25 : Int) ^ (n + 4) = (25 : Int) ^ (n + 3) * 25 := Int.pow_succ 25 (n + 3)
+  have hp5 : (25 : Int) ^ (n + 5) = (25 : Int) ^ (n + 4) * 25 := Int.pow_succ 25 (n + 4)
+  have hp6 : (25 : Int) ^ (n + 6) = (25 : Int) ^ (n + 5) * 25 := Int.pow_succ 25 (n + 5)
+  have hc1 : ((n + 1 : Nat) : Int) = (n : Int) + 1 := by omega
+  have hc2 : ((n + 2 : Nat) : Int) = (n : Int) + 2 := by omega
+  have hc3 : ((n + 3 : Nat) : Int) = (n : Int) + 3 := by omega
+  have hc4 : ((n + 4 : Nat) : Int) = (n : Int) + 4 := by omega
+  have hc5 : ((n + 5 : Nat) : Int) = (n : Int) + 5 := by omega
+  have hc6 : ((n + 6 : Nat) : Int) = (n : Int) + 6 := by omega
+  simp only [gaussianPythagoreanPow, hp1, hp2, hp3, hp4, hp5, hp6, hc1, hc2, hc3, hc4, hc5, hc6]
+  grind
+
+private theorem iterStep_stateWindow_variant_c (n : Nat) :
+    iterStep (recurrenceStep order6PythagoreanCoeffs) n order6VariantCInit =
+      stateWindow order6VariantCClosedForm n := by
+  have h0 : order6VariantCInit = stateWindow order6VariantCClosedForm 0 := by decide
+  rw [h0]
+  have hGen : ∀ (k m : Nat),
+      iterStep (recurrenceStep order6PythagoreanCoeffs) k (stateWindow order6VariantCClosedForm m) =
+        stateWindow order6VariantCClosedForm (m + k) := by
+    intro k
+    induction k with
+    | zero => intro m; simp [iterStep]
+    | succ k ih =>
+        intro m
+        rw [iterStep]
+        have hStep : recurrenceStep order6PythagoreanCoeffs (stateWindow order6VariantCClosedForm m) =
+            stateWindow order6VariantCClosedForm (m + 1) := by
+          simp only [recurrenceStep, stateWindow, order6PythagoreanCoeffs, List.tail_cons,
+            List.zipWith_cons_cons, List.zipWith_nil_right, listSumInt, List.cons_append, List.nil_append]
+          have hRec := order6_variant_c_step_eq m
+          have hm1 : m + 1 + 1 = m + 2 := by omega
+          have hm2 : m + 1 + 2 = m + 3 := by omega
+          have hm3 : m + 1 + 3 = m + 4 := by omega
+          have hm4 : m + 1 + 4 = m + 5 := by omega
+          have hm5 : m + 1 + 5 = m + 6 := by omega
+          rw [hm1, hm2, hm3, hm4, hm5]
+          congr 1; congr 1; congr 1; congr 1; congr 1; congr 1
+          omega
+        rw [hStep, ih (m + 1)]
+        have hAssoc : m + 1 + k = m + (k + 1) := by omega
+        rw [hAssoc]
+  have hFinal := hGen n 0
+  rw [Nat.zero_add] at hFinal
+  exact hFinal
+
+private theorem order6_variant_c_listRecurrence_eq_closedForm (n : Nat) :
+    listRecurrence order6PythagoreanCoeffs order6VariantCInit n =
+      order6VariantCClosedForm n := by
+  unfold listRecurrence
+  rw [iterStep_stateWindow_variant_c]
+  rfl
+
+/-- **Challenge Theorem 7 (Exact 69-Digit First-Negative Minimality & 242-Digit Composite Multiple):**
+Proves end-to-end in pure `Init` that:
+1. `u_0 = 0`;
+2. `u_n > 0` for **every** integer index `1 ≤ n < q_149` across all `9.277 × 10^68` steps,
+   certifying that the 69-digit convergent `order6UnitKickFirstNegIndex` (`q_149`) is the
+   **exact first** negative index of Variant B (`B_0 = 1`);
+3. `u_{q_149} < 0`; and
+4. Variant B is also strictly negative at the 242-digit composite non-convergent multiple
+   `2 * q_497` (`2 * order6UnitKickQ497`, where `a_498 = 353 > 4 * 25π`). -/
+theorem order6_unit_kick_first_negative_minimality_and_composite_multiple :
+    listRecurrence order6PythagoreanCoeffs order6UnitKickInit 0 = 0 ∧
+    (∀ n : Nat, 1 ≤ n → n < order6UnitKickFirstNegIndex →
+      0 < listRecurrence order6PythagoreanCoeffs order6UnitKickInit n) ∧
+    listRecurrence order6PythagoreanCoeffs order6UnitKickInit
+      order6UnitKickFirstNegIndex < 0 ∧
+    listRecurrence order6PythagoreanCoeffs order6UnitKickInit
+      (2 * order6UnitKickQ497) < 0 := by
+  refine ⟨by decide, ?_, order6_unit_kick_negative_at_69_digit_convergent.2, ?_⟩
+  · intro n hn1 hnlt
+    rw [order6_unit_kick_listRecurrence_eq_closedForm n, ← unitKickCF_eq_closedForm n]
+    exact Minimality.unitKick_pos_below_q149 n hn1 hnlt
+  · rw [order6_unit_kick_listRecurrence_eq_closedForm (2 * order6UnitKickQ497),
+      ← unitKickCF_eq_closedForm (2 * order6UnitKickQ497)]
+    exact Minimality.unitKick_neg_at_two_mul_q497
+
+/-- **Challenge Theorem 8 (All-`n` Closed Form & Exact 1st and 2nd Negative Indices of Variant C):**
+Proves end-to-end in pure `Init` that inhomogeneous Variant C (`u_0 = 188 > 0`, shifting the
+phase target to `arg((5 + 12i)/13)`):
+1. Matches `order6VariantCClosedForm n` for **every** `n : Nat`;
+2. Satisfies `u_n > 0` for **every** `0 ≤ n < 27,513,881` and flips strictly negative at
+   `order6VariantCFirstNegIndex = 27,513,881` (exact 1st negative index);
+3. Satisfies `u_n > 0` for **every** `27,513,881 < n < 1,563,788,298,087` across `1.56 × 10^12`
+   steps and flips strictly negative again at `order6VariantCSecondNegIndex = 1,563,788,298,087`
+   (exact 2nd negative index). -/
+theorem order6_variant_c_first_and_second_negative_indices :
+    (∀ n : Nat,
+      listRecurrence order6PythagoreanCoeffs order6VariantCInit n =
+        order6VariantCClosedForm n) ∧
+    (∀ n : Nat, n < order6VariantCFirstNegIndex →
+      0 < listRecurrence order6PythagoreanCoeffs order6VariantCInit n) ∧
+    listRecurrence order6PythagoreanCoeffs order6VariantCInit
+      order6VariantCFirstNegIndex < 0 ∧
+    (∀ n : Nat, order6VariantCFirstNegIndex < n → n < order6VariantCSecondNegIndex →
+      0 < listRecurrence order6PythagoreanCoeffs order6VariantCInit n) ∧
+    listRecurrence order6PythagoreanCoeffs order6VariantCInit
+      order6VariantCSecondNegIndex < 0 := by
+  have hMain := Minimality.variantC_exact_first_and_second_negatives
+  refine ⟨order6_variant_c_listRecurrence_eq_closedForm, ?_, ?_, ?_, ?_⟩
+  · intro n hn
+    rw [order6_variant_c_listRecurrence_eq_closedForm n, ← variantCCF_eq_closedForm n]
+    exact hMain.1 n hn
+  · rw [order6_variant_c_listRecurrence_eq_closedForm order6VariantCFirstNegIndex,
+      ← variantCCF_eq_closedForm order6VariantCFirstNegIndex]
+    exact hMain.2.1
+  · intro n hgt hlt
+    rw [order6_variant_c_listRecurrence_eq_closedForm n, ← variantCCF_eq_closedForm n]
+    exact hMain.2.2.1 n hgt hlt
+  · rw [order6_variant_c_listRecurrence_eq_closedForm order6VariantCSecondNegIndex,
+      ← variantCCF_eq_closedForm order6VariantCSecondNegIndex]
+    exact hMain.2.2.2
+
+/-- **Minimal Order-6 Hankel Certificate for Variant C (`det H ≢ 0 mod 11`):**
+Certifies that the `6 × 6` Hankel matrix `H_{i,j} = u_{i+j}` (`0 ≤ i, j < 6`) of Variant C
+has nonzero determinant over `ℚ` (checked mod 7 / mod 11 via nonzero mod-11 determinant),
+ruling out any lower-order (`≤ 5`) linear recurrence representation. -/
+def hankel6DetMod11 (u : Nat → Int) : Int :=
+  let a : Nat → Nat → Int := fun i j => (u (i + j)).emod 11
+  let det3 (r0 r1 r2 c0 c1 c2 : Nat) : Int :=
+    a r0 c0 * (a r1 c1 * a r2 c2 - a r1 c2 * a r2 c1) -
+    a r0 c1 * (a r1 c0 * a r2 c2 - a r1 c2 * a r2 c0) +
+    a r0 c2 * (a r1 c0 * a r2 c1 - a r1 c1 * a r2 c0)
+  let term (sgn : Int) (ic0 ic1 ic2 id0 id1 id2 : Nat) : Int :=
+    sgn * det3 0 1 2 ic0 ic1 ic2 * det3 3 4 5 id0 id1 id2
+  let raw :=
+    term   1  0 1 2 3 4 5 + term (-1) 0 1 3 2 4 5 +
+    term   1  0 1 4 2 3 5 + term (-1) 0 1 5 2 3 4 +
+    term   1  0 2 3 1 4 5 + term (-1) 0 2 4 1 3 5 +
+    term   1  0 2 5 1 3 4 + term   1  0 3 4 1 2 5 +
+    term (-1) 0 3 5 1 2 4 + term   1  0 4 5 1 2 3 +
+    term (-1) 1 2 3 0 4 5 + term   1  1 2 4 0 3 5 +
+    term (-1) 1 2 5 0 3 4 + term (-1) 1 3 4 0 2 5 +
+    term   1  1 3 5 0 2 4 + term (-1) 1 4 5 0 2 3 +
+    term   1  2 3 4 0 1 5 + term (-1) 2 3 5 0 1 4 +
+    term   1  2 4 5 0 1 3 + term (-1) 3 4 5 0 1 2
+  raw.emod 11
+
+theorem order6_variant_c_hankel_det_mod11_nonzero :
+    hankel6DetMod11 (listRecurrence order6PythagoreanCoeffs order6VariantCInit) ≠ 0 := by
+  decide
 
 end SkolemSpecBridge

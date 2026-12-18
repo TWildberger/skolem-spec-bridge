@@ -3,6 +3,14 @@ version = "0.1.0"
 defaultTargets = ["SkolemBridge", "Challenge", "Solution", "Audit"]
 
 [[lean_lib]]
+name = "MinimalityAlgebra"
+roots = ["MinimalityAlgebra"]
+
+[[lean_lib]]
+name = "MinimalityData"
+roots = ["MinimalityData"]
+
+[[lean_lib]]
 name = "SkolemBridge"
 roots = ["SkolemBridge"]
 
