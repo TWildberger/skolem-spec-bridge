@@ -75,6 +75,10 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
         self.assertEqual(w["first_negative_index_B1_digits"], 69)
         self.assertEqual(w["first_negative_index_B1_convergent_j"], 149)
         self.assertEqual(w["first_negative_index_B1_next_partial_quotient"], 99)
+        self.assertEqual(
+            w["init_6_inhomogeneous_z0_5_12_13"],
+            [188, 3804, 1114044, 26598684, 321724, 23747587164],
+        )
         self.assertTrue(w["closed_form_inhomogeneous_C_matches_lrs_30_steps"])
         self.assertTrue(w["coeff_0_nonzero"])
         self.assertTrue(w["inside_IsCriticalClass_7"])
