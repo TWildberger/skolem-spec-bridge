@@ -299,8 +299,10 @@ def construct_order6_critical_positivity_witness() -> Dict[str, Any]:
 
     # Certified 300-digit continued-fraction Legendre resolution of Variant B (B0 = 1):
     # alpha = arg((-7 + 24i)/25) / (2 * pi) = 1/4 + arctan(1/7) / pi.
-    # By Legendre's theorem, u_n^(1) <= 0 (n >= 1) requires 0 < p/n - alpha < 1/(25*pi*n^2) < 1/(2*n^2),
-    # so EVERY non-positive index n >= 1 MUST be an odd continued-fraction convergent denominator q_{2m+1}.
+    # By Legendre's theorem on the reduced fraction p'/q' (n = k * q'), u_n^(1) <= 0 (n >= 1) requires
+    # 0 < p'/q' - alpha < 1/(25*pi*k^2*q'^2) < 1/(2*q'^2), so EVERY non-positive index n >= 1 MUST be a
+    # positive multiple n = k * q_{2m+1} of an odd continued-fraction convergent denominator q_{2m+1}
+    # (and since negativity at k * q_{2m+1} implies negativity at q_{2m+1}, the first negative is a convergent).
     cf_scale = 10 ** 300
 
     def _arctan_inv_bounds(m_val: int, scale_val: int) -> Tuple[int, int]:
