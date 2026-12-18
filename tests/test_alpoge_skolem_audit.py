@@ -113,6 +113,8 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
             bridge_dir / "SkolemBridge.lean",
             ROOT / "mathlib_proofs" / "Order6NotTameClass.lean",
             ROOT / "mathlib_proofs" / "Order6ExactThresholdEquivalence.lean",
+            ROOT / "mathlib_proofs" / "Order6CriticalThresholdPi.lean",
+            ROOT / "formal_conjectures" / "Order6GaussianPythagoreanPositivity.lean",
         ]
         for lean_path in checked_lean_files:
             self.assertTrue(lean_path.is_file(), f"Missing expected Lean proof module: {lean_path}")
@@ -140,6 +142,7 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
         self.assertTrue(tw["witness_q3241_borderline"]["lambda_gt_tau_q"])
         self.assertTrue(tw["witness_2_mul_q497"]["u_n_strictly_negative"])
         self.assertFalse(tw["witness_3_mul_q497"]["u_n_strictly_negative"])
+        self.assertTrue((ROOT / "formal_conjectures" / "PR_SUBMISSION_GUIDE.md").is_file())
 
     def test_project03_replay_harness_ram_fence_and_dry_run(self) -> None:
         cfg = replay.build_project03_comparator_config()
