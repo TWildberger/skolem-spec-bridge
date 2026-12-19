@@ -4,6 +4,7 @@ Lean 4 `SkolemSpecBridge` artifact invariants, and `project-03` 6-kernel replay 
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -118,6 +119,7 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
             ROOT / "mathlib_proofs" / "Order6CriticalThresholdPi.lean",
             ROOT / "mathlib_proofs" / "Order8MultiFrequencyPositivity.lean",
             ROOT / "mathlib_proofs" / "LiCayleyGrhPositivityBridge.lean",
+            ROOT / "mathlib_proofs" / "CriticalPositivityMasterClassification.lean",
             ROOT / "formal_conjectures" / "Order6GaussianPythagoreanPositivity.lean",
         ]
         for lean_path in checked_lean_files:
@@ -263,6 +265,85 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
         self.assertEqual(w6["required_simultaneous_exponent"], 1.0)
         self.assertEqual(w6["simultaneous_shield_breach_indices"], [])
         self.assertGreater(w6["min_observed_joint_shield_ratio"], 10.0)
+
+    def test_critical_positivity_master_classification_capstone(self) -> None:
+        src_path = ROOT / "mathlib_proofs" / "CriticalPositivityMasterClassification.lean"
+        verif_path = ROOT / "results" / "critical_positivity_master_verification.json"
+
+        self.assertTrue(src_path.is_file())
+        self.assertTrue(verif_path.is_file())
+
+        src_bytes = src_path.read_bytes()
+        sha256 = hashlib.sha256(src_bytes).hexdigest()
+
+        src_text = src_bytes.decode("utf-8")
+        clean = auditor.strip_lean_comments_preserve_newlines(src_text)
+        self.assertIn("set_option autoImplicit false", clean)
+        self.assertIn("set_option relaxedAutoImplicit false", clean)
+        self.assertIn("namespace CriticalPositivityMaster", clean)
+
+        for required_import in (
+            "import Order6NotTameClass",
+            "import Order6CriticalThresholdPi",
+            "import Order6ExactThresholdEquivalence",
+            "import Order6InhomogeneousThresholdEquivalence",
+            "import Order8MultiFrequencyPositivity",
+            "import LiCayleyGrhPositivityBridge",
+            "import Mathlib.Algebra.LinearRecurrence",
+        ):
+            self.assertIn(required_import, clean)
+
+        expected_theorems = (
+            "strictNormalizedMargin_implies_ultimatePositivity",
+            "strictNormalizedMargin_rawRemainder_implies_ultimatePositivity",
+            "nonnegDominantPart_not_sufficient_counterexample",
+            "unitCircle_simultaneous_return_times",
+            "singleNegativeLead_implies_frequently_neg_and_not_ultimatePositivity",
+            "ambientTorus_spurious_negative_counterexample",
+            "geometric_subdominant_tail_rescaled_tendsto_zero",
+            "not_eventually_nonneg_of_gt_pi_mul_with_geometric_tail",
+            "critical_tail_band_sandwich",
+            "critical_tail_band_iff_of_finite_ambiguity",
+            "critical_zero_tail_specialization",
+            "listRecurrence_isSolution_linearRecurrence",
+            "listRecurrence_eq_mkSol",
+            "toMathlibLinearRecurrence_charPoly_map_rat",
+            "flagship_witnesses_are_mathlib_linearRecurrence_solutions",
+            "criticalPositivityMasterClassification",
+        )
+        for thm_name in expected_theorems:
+            self.assertIn(f"theorem {thm_name}", clean)
+            self.assertIn(f"``CriticalPositivityMaster.{thm_name}", clean)
+
+        meta = json.loads(verif_path.read_text(encoding="utf-8"))
+        self.assertEqual(meta["sha256"], sha256)
+        self.assertEqual(meta["line_count"], len(src_text.splitlines()))
+        self.assertEqual(meta["hygiene_and_kernel_audit"]["sorry_count"], 0)
+        self.assertEqual(meta["hygiene_and_kernel_audit"]["native_decide_count"], 0)
+        self.assertEqual(meta["hygiene_and_kernel_audit"]["custom_axiom_count"], 0)
+        self.assertEqual(meta["hygiene_and_kernel_audit"]["compiler_warnings"], 0)
+        self.assertEqual(meta["hygiene_and_kernel_audit"]["lean_compile_exit_code"], 0)
+        self.assertEqual(meta["hygiene_and_kernel_audit"]["leanchecker_replay"]["exit_code"], 0)
+        self.assertEqual(
+            meta["hygiene_and_kernel_audit"]["allowed_axioms"],
+            ["propext", "Classical.choice", "Quot.sound"],
+        )
+        self.assertFalse(
+            meta["arms_verified"]["arm5_mathlib_linear_recurrence_and_master_capstone"][
+                "claims_exhaustive_order6_plus_decidability"
+            ]
+        )
+
+        a_stable = [-4, 4, 1]
+        win = [1, -1, 7]
+        for n in range(40):
+            u_n = win[0]
+            self.assertEqual(u_n, (2 ** n) + ((-2) ** n) - 1)
+            self.assertGreaterEqual((2 ** n) + ((-2) ** n), 0)
+            if n % 2 == 1:
+                self.assertEqual(u_n, -1)
+            nxt = sum(c * x for c, x in zip(a_stable, win))
+            win = win[1:] + [nxt]
 
 
 if __name__ == "__main__":

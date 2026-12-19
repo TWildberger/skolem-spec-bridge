@@ -1,0 +1,118 @@
+{
+  "generated_at_utc": "2026-12-19T09:35:00Z",
+  "capstone_module": "mathlib_proofs/CriticalPositivityMasterClassification.lean",
+  "namespace": "CriticalPositivityMaster",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "sha256": "6c65596e87b88d524ea316ab45920c8d943500984ff470b4ee12115b3d895780",
+  "line_count": 1288,
+  "suite_totals_7_modules": {
+    "modules_compiled": [
+      "Order6NotTameClass",
+      "Order6CriticalThresholdPi",
+      "Order6ExactThresholdEquivalence",
+      "Order6InhomogeneousThresholdEquivalence",
+      "Order8MultiFrequencyPositivity",
+      "LiCayleyGrhPositivityBridge",
+      "CriticalPositivityMasterClassification"
+    ],
+    "total_lines": 7282,
+    "public_theorems": 64,
+    "public_lemmas": 92,
+    "private_lemmas": 38,
+    "total_theorem_and_lemma_proofs": 194
+  },
+  "capstone_declarations": {
+    "public_theorem_count": 18,
+    "private_lemma_count": 15,
+    "total_proof_count": 33,
+    "definition_count": 11,
+    "public_theorems": [
+      "CriticalPositivityMaster.strictNormalizedMargin_implies_ultimatePositivity",
+      "CriticalPositivityMaster.strictNormalizedMargin_rawRemainder_implies_ultimatePositivity",
+      "CriticalPositivityMaster.listRecurrence_aStableCounter_eq",
+      "CriticalPositivityMaster.isRecList_aStableCounter",
+      "CriticalPositivityMaster.nonnegDominantPart_not_sufficient_counterexample",
+      "CriticalPositivityMaster.unitCircle_simultaneous_return_times",
+      "CriticalPositivityMaster.singleNegativeLead_implies_frequently_neg_and_not_ultimatePositivity",
+      "CriticalPositivityMaster.ambientTorus_spurious_negative_counterexample",
+      "CriticalPositivityMaster.geometric_subdominant_tail_rescaled_tendsto_zero",
+      "CriticalPositivityMaster.not_eventually_nonneg_of_gt_pi_mul_with_geometric_tail",
+      "CriticalPositivityMaster.critical_tail_band_sandwich",
+      "CriticalPositivityMaster.critical_tail_band_iff_of_finite_ambiguity",
+      "CriticalPositivityMaster.critical_zero_tail_specialization",
+      "CriticalPositivityMaster.listRecurrence_isSolution_linearRecurrence",
+      "CriticalPositivityMaster.listRecurrence_eq_mkSol",
+      "CriticalPositivityMaster.toMathlibLinearRecurrence_charPoly_map_rat",
+      "CriticalPositivityMaster.flagship_witnesses_are_mathlib_linearRecurrence_solutions",
+      "CriticalPositivityMaster.criticalPositivityMasterClassification"
+    ]
+  },
+  "hygiene_and_kernel_audit": {
+    "auto_implicit": false,
+    "relaxed_auto_implicit": false,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "custom_axiom_count": 0,
+    "compiler_warnings": 0,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "collect_axioms_verified_at_compile_time": true,
+    "lean_compile_exit_code": 0,
+    "leanchecker_replay": {
+      "command": "leanchecker CriticalPositivityMasterClassification",
+      "exit_code": 0,
+      "real_seconds": 20.49,
+      "peak_memory_footprint_bytes": 354480256,
+      "max_rss_bytes": 2825551872,
+      "swaps": 0,
+      "ollama_vram_gb": 0.0
+    },
+    "temp_olean_dir_cleaned": true
+  },
+  "arms_verified": {
+    "arm1_strict_margin_vs_stable_counterexample": {
+      "soundness_theorem": "strictNormalizedMargin_implies_ultimatePositivity",
+      "raw_remainder_corollary": "strictNormalizedMargin_rawRemainder_implies_ultimatePositivity",
+      "counterexample_theorem": "nonnegDominantPart_not_sufficient_counterexample",
+      "witness_coeffs": [
+        -4,
+        4,
+        1
+      ],
+      "witness_init": [
+        1,
+        -1,
+        7
+      ],
+      "closed_form": "2^n + (-2)^n - 1",
+      "odd_index_value": -1
+    },
+    "arm2_orbit_closure_negative_lead": {
+      "return_times_theorem": "unitCircle_simultaneous_return_times",
+      "negative_lead_theorem": "singleNegativeLead_implies_frequently_neg_and_not_ultimatePositivity",
+      "ambient_torus_counterexample": "ambientTorus_spurious_negative_counterexample",
+      "requires_rational_independence": false
+    },
+    "arm3_geometric_tail_supercritical_pi": {
+      "rescaling_theorem": "geometric_subdominant_tail_rescaled_tendsto_zero",
+      "obstruction_theorem": "not_eventually_nonneg_of_gt_pi_mul_with_geometric_tail"
+    },
+    "arm4_two_sided_tail_band_sandwich": {
+      "sandwich_theorem": "critical_tail_band_sandwich",
+      "finite_ambiguity_iff_theorem": "critical_tail_band_iff_of_finite_ambiguity",
+      "zero_tail_specialization_theorem": "critical_zero_tail_specialization"
+    },
+    "arm5_mathlib_linear_recurrence_and_master_capstone": {
+      "mathlib_bridge_theorem": "listRecurrence_isSolution_linearRecurrence",
+      "mkSol_bridge_theorem": "listRecurrence_eq_mkSol",
+      "charPoly_bridge_theorem": "toMathlibLinearRecurrence_charPoly_map_rat",
+      "flagship_witnesses_certified": "flagship_witnesses_are_mathlib_linearRecurrence_solutions",
+      "master_capstone_theorem": "criticalPositivityMasterClassification",
+      "claims_exhaustive_order6_plus_decidability": false
+    }
+  }
+}

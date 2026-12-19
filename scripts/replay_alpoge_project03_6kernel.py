@@ -89,21 +89,27 @@ def inspect_toolchain_kernels(workdir: Path) -> Dict[str, Any]:
     """Locate `lean --print-prefix` and verify presence of external kernel binaries."""
     elan_bin = Path.home() / ".elan" / "bin"
     env = dict(os.environ)
-    if elan_bin.exists():
-        env["PATH"] = f"{elan_bin}:{env.get('PATH', '')}"
+    try:
+        if elan_bin.exists():
+            env["PATH"] = f"{elan_bin}:{env.get('PATH', '')}"
+    except OSError:
+        pass
 
     lean_exe = shutil.which("lean", path=env.get("PATH"))
     if not lean_exe:
         return {"lean_found": False, "kernels": {}}
 
-    proc = subprocess.run(
-        [lean_exe, "--print-prefix"],
-        cwd=str(workdir),
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    try:
+        proc = subprocess.run(
+            [lean_exe, "--print-prefix"],
+            cwd=str(workdir),
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError as exc:
+        return {"lean_found": False, "prefix_error": str(exc), "kernels": {}}
     if proc.returncode != 0:
         return {"lean_found": True, "prefix_error": proc.stderr.strip(), "kernels": {}}
 
@@ -111,7 +117,10 @@ def inspect_toolchain_kernels(workdir: Path) -> Dict[str, Any]:
     bins = {}
     for tool in ("lean", "lake", "leanchecker", "nanoda_bin", "con-ron", "con-leche", "lean4lean"):
         p = prefix / "bin" / tool
-        bins[tool] = p.is_file() and os.access(p, os.X_OK)
+        try:
+            bins[tool] = p.is_file() and os.access(p, os.X_OK)
+        except OSError:
+            bins[tool] = False
     return {
         "lean_found": True,
         "toolchain_has_core_external_kernels": bool(bins.get("leanchecker") and bins.get("nanoda_bin") and bins.get("con-ron")),
@@ -192,7 +201,7 @@ def main() -> int:
             "execution": run_six_kernel_sequence(workdir, "comparator.json", "Solution", dry_run=args.dry_run),
         }
     else:
-        if not args.dry_run and not args.force_low_ram and 0 < ram_gb < args.min_ram_gb:
+        if not args.dry_run and not args.force_low_ram and (ram_gb <= 0.0 or ram_gb < args.min_ram_gb):
             print(
                 f"BLOCKED by RAM safety fence: detected {ram_gb} GiB < required {args.min_ram_gb} GiB "
                 "for 1.1M-line `alpoge-dec14/project-03` replay. Re-run on >= 128 GB Mac Studio or pass --dry-run."
@@ -200,6 +209,10 @@ def main() -> int:
             return 2
         workdir = Path(args.project_dir).expanduser() if args.project_dir else (root / "lean_skolem_bridge")
         cfg = build_project03_comparator_config()
+        if not args.dry_run:
+            (workdir / "comparator.project03.json").write_text(
+                json.dumps(cfg, indent=2) + "\n", encoding="utf-8"
+            )
         report = {
             "generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "target": "alpoge-dec14/project-03 (SkolemProblem)",
