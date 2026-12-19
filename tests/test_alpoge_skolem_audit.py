@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import alpoge_41_spec_auditor as auditor  # noqa: E402
+import critical_lrs_solver as cls  # noqa: E402
 import replay_alpoge_project03_6kernel as replay  # noqa: E402
 
 
@@ -114,6 +115,7 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
             ROOT / "mathlib_proofs" / "Order6NotTameClass.lean",
             ROOT / "mathlib_proofs" / "Order6ExactThresholdEquivalence.lean",
             ROOT / "mathlib_proofs" / "Order6CriticalThresholdPi.lean",
+            ROOT / "mathlib_proofs" / "LiCayleyGrhPositivityBridge.lean",
             ROOT / "formal_conjectures" / "Order6GaussianPythagoreanPositivity.lean",
         ]
         for lean_path in checked_lean_files:
@@ -157,6 +159,78 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
         )
         payload = json.loads(proc.stdout)
         self.assertTrue(payload["execution"]["dry_run"])
+
+    def test_four_algorithm_critical_lrs_and_li_cayley_solver(self) -> None:
+        # Algorithm 1: Exact arctan threshold sieve catching q_149, 2*q_497, and borderline q_3241
+        sieve = cls.sieve_exact_threshold_negatives(
+            25,
+            1,
+            cls.pythagorean_order6_alpha_scaled,
+            max_cf_index=3300,
+            precision_digits=3600,
+        )
+        self.assertIn(149, sieve["primitive_negative_convergents"])
+        self.assertIn(497, sieve["primitive_negative_convergents"])
+        self.assertEqual(sieve["borderline_convergents"], [3241])
+        self.assertTrue(
+            any(h.convergent_index == 497 and h.multiplier_k == 2 for h in sieve["hits"])
+        )
+        self.assertFalse(
+            any(h.convergent_index == 497 and h.multiplier_k == 3 for h in sieve["hits"])
+        )
+
+        # Algorithm 2: O(log N) Stern-Brocot positivity certificate covering 9.277e68 steps
+        cert = cls.compile_stern_brocot_positivity_certificate(
+            cls.pythagorean_order6_alpha_scaled,
+            start_cf_index=3,
+            end_cf_index=148,
+        )
+        self.assertEqual(cert["step_count"], 146)
+        self.assertEqual(cert["certified_horizon_digits"], 69)
+        self.assertLess(cert["total_dyadic_ball_multiplications"], 400)
+
+        # Algorithm 3: Baker-free |B| > pi * A negative witness synthesizer (B > pi*A and B < -pi*A)
+        beta_fn = lambda s, _pi_s: (s * 3) // 10
+        w_pos = cls.synthesize_supercritical_pi_witness(
+            1.0,
+            3.20,
+            -2.5,
+            cls.pythagorean_order6_alpha_scaled,
+            beta_fn,
+            min_index_N=10 ** 12,
+            subdominant_M=500.0,
+            subdominant_s=0.85,
+        )
+        w_neg = cls.synthesize_supercritical_pi_witness(
+            1.0,
+            -3.25,
+            4.0,
+            cls.pythagorean_order6_alpha_scaled,
+            beta_fn,
+            min_index_N=10 ** 12,
+            subdominant_M=500.0,
+            subdominant_s=0.85,
+        )
+        for wit in (w_pos, w_neg):
+            self.assertFalse(wit["ultimate_positivity"])
+            self.assertTrue(wit["strictly_negative_certified"])
+            self.assertGreaterEqual(wit["witness_index_n"], 10 ** 12)
+            self.assertLess(wit["eta_sq_lower_bound"], wit["n_times_delta_n"])
+            self.assertLess(wit["n_times_delta_n"], wit["one_plus_eps_upper_bound"])
+
+        # Algorithm 4: Li-Cayley GRH zero-multiset positivity & off-line 1 - conj(rho) pair detector
+        on_line = cls.analyze_li_cayley_zero_multiset([0.5 + 14.134725j, 0.5 - 10.224j])
+        self.assertTrue(on_line["all_on_critical_line"])
+        self.assertTrue(on_line["li_sequence_ultimately_nonnegative"])
+        self.assertIsNone(on_line["first_negative_li_index"])
+
+        rho_off = 0.54 + 21.022j
+        rho_sym = 1.0 - rho_off.conjugate()  # 0.46 + 21.022j (1 - conj(rho))
+        off_line = cls.analyze_li_cayley_zero_multiset([0.5 + 14.134725j, rho_off, rho_sym])
+        self.assertFalse(off_line["all_on_critical_line"])
+        self.assertFalse(off_line["li_sequence_ultimately_nonnegative"])
+        self.assertEqual(off_line["first_negative_li_index"], 4088)
+        self.assertLess(off_line["first_negative_li_value"], 0.0)
 
 
 if __name__ == "__main__":
