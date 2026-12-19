@@ -114,7 +114,9 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
             bridge_dir / "SkolemBridge.lean",
             ROOT / "mathlib_proofs" / "Order6NotTameClass.lean",
             ROOT / "mathlib_proofs" / "Order6ExactThresholdEquivalence.lean",
+            ROOT / "mathlib_proofs" / "Order6InhomogeneousThresholdEquivalence.lean",
             ROOT / "mathlib_proofs" / "Order6CriticalThresholdPi.lean",
+            ROOT / "mathlib_proofs" / "Order8MultiFrequencyPositivity.lean",
             ROOT / "mathlib_proofs" / "LiCayleyGrhPositivityBridge.lean",
             ROOT / "formal_conjectures" / "Order6GaussianPythagoreanPositivity.lean",
         ]
@@ -231,6 +233,36 @@ class TestAlpogeSkolemAudit(unittest.TestCase):
         self.assertFalse(off_line["li_sequence_ultimately_nonnegative"])
         self.assertEqual(off_line["first_negative_li_index"], 4088)
         self.assertLess(off_line["first_negative_li_value"], 0.0)
+
+        # Algorithm 5: Mixed-degree multi-frequency Order-8 collapse witness synthesizer (ratio 1/4225 << pi)
+        w5 = cls.synthesize_mixed_degree_multifreq_witness(
+            65.0,
+            1.0 / 65.0,
+            0.0,
+            cls.hypotenuse65_alpha1_scaled,
+            cls.hypotenuse65_alpha2_scaled,
+            min_index_N=10 ** 12,
+            precision_digits=400,
+        )
+        self.assertFalse(w5["ultimate_positivity"])
+        self.assertTrue(w5["strictly_negative_certified"])
+        self.assertGreaterEqual(w5["witness_index_n"], 10 ** 12)
+        self.assertLess(w5["effective_ratio_B2_over_A"], 0.001)
+
+        # Algorithm 6: Equal-degree Order-10 simultaneous O(1/n) Diophantine shield auditor
+        w6 = cls.audit_order10_simultaneous_shield(
+            65.0,
+            1.0,
+            65.0,
+            1.0,
+            cls.hypotenuse65_alpha1_scaled,
+            cls.hypotenuse65_alpha2_scaled,
+            max_cf_steps=300,
+            precision_digits=700,
+        )
+        self.assertEqual(w6["required_simultaneous_exponent"], 1.0)
+        self.assertEqual(w6["simultaneous_shield_breach_indices"], [])
+        self.assertGreater(w6["min_observed_joint_shield_ratio"], 10.0)
 
 
 if __name__ == "__main__":
